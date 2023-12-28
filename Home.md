@@ -748,6 +748,25 @@ const response = await lastFm.user.getWeeklyTrackChart({
 });
 ```
 
+# API Error codes
+|Enum|Code|Info|
+|---|:---:|---|
+|`ApiError.INVALID_SERVICE`|2|This service does not exist.|
+|`ApiError.INVALID_METHOD`|3|No method with that name in this package.|
+|`ApiError.AUTHENTICATION_FAILED`|4|You do not have permissions to access the service.|
+|`ApiError.INVALID_FORMAT`|5|This service doesn't exist in that format.|
+|`ApiError.INVALID_PARAMETERS`|6|Your request is missing a required parameter.|
+|`ApiError.INVALID_RESOURCE`|7|Invalid resource specified.|
+|`ApiError.OPERATION_FAILED`|8|Something else went wrong.|
+|`ApiError.INVALID_SESSION_KEY`|9|Please re-authenticate.|
+|`ApiError.INVALID_API_KEY`|10|You must be granted a valid key by Last.fm.|
+|`ApiError.SERVICE_OFFLINE`|11|This service is temporarily offline. Try again later.|
+|`ApiError.INVALID_METHOD_SIGNATURE_SUPPLIED`|13|Invalid method signature supplied.|
+|`ApiError.TEMPORARY_ERROR`|16|There was a temporary error processing your request. Please try again.|
+|`ApiError.SUSPENDED_API_KEY`|26|Access for your account has been suspended, please contact Last.fm.|
+|`ApiError.RATE_LIMIT_EXCEEDED`|29|Your IP has made too many requests in a short period.|
+
+
 # FAQ
 
 **Q: Why does the `user.getFriends()` not include the `recenttracks` parameter, despite its presence in the documentation?**
