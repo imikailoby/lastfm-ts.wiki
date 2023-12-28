@@ -526,3 +526,221 @@ const response = await lastFm.track.search({
     track: 'Numb',
 });
 ```
+
+## user
+
+### `user.getFriends()`
+
+Get a list of the user's friends on Last.fm.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getFriends({
+    user: 'imikailoby',
+});
+```
+
+### `user.getInfo()`
+
+Get information about a user profile.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+
+```ts
+const response = await lastFm.user.getInfo({
+    user: 'imikailoby',
+});
+```
+
+### `user.getLovedTracks()`
+
+Get the last tracks loved by a user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getLovedTracks({
+    user: 'imikailoby',
+});
+```
+
+### `user.getPersonalTags()`
+
+Get the user's personal tags.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|tag|`string`|**required**|The tag you're interested in.|
+|taggingtype|`'artist' \| 'album' \| 'track'`|**required**|The type of items which have been tagged.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const responseWithArtists = await lastFm.user.getPersonalTags<'artist'>({
+    user: 'imikailoby',
+    tag: 'rock',
+    taggingtype: 'artist',
+});
+
+const responseWithAlbums = await lastFm.user.getPersonalTags<'album'>({
+    user: 'imikailoby',
+    tag: 'rock',
+    taggingtype: 'album',
+});
+
+const responseWithTracks = await lastFm.user.getPersonalTags<'track'>({
+    user: 'imikailoby',
+    tag: 'rock',
+    taggingtype: 'track',
+});
+```
+
+### `user.getRecentTracks()`
+
+Get a list of the recent tracks listened to by this user. Also includes the currently playing track with the nowplaying="true" attribute if the user is currently listening.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|extended|`'0' \| '1'`|-|Includes extended data in each artist, and whether or not the user has loved each track|
+|from|`string`|-|Beginning timestamp of a range - only display scrobbles after this time, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+|to|`string`|-|End timestamp of a range - only display scrobbles before this time, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getRecentTracks({
+    user: 'imikailoby',
+});
+
+const responseExtended = await lastFm.user.getRecentTracks<'extended'>({
+    user: 'imikailoby',
+    extended: '1',
+});
+```
+
+### `user.getTopAlbums()`
+
+Get the top albums listened to by a user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|period|`'overall' \| '7day' \| '1month' \| '3month' \| '6month' \| '12month'`|-|The time period over which to retrieve top albums for.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getTopAlbums({
+    user: 'imikailoby',
+});
+```
+
+### `user.getTopArtists()`
+
+Get the top artists listened to by a user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|period|`'overall' \| '7day' \| '1month' \| '3month' \| '6month' \| '12month'`|-|The time period over which to retrieve top artists for.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getTopArtists({
+    user: 'imikailoby',
+});
+```
+
+### `user.getTopTags()`
+
+Get the top tags used by this user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|limit|`string`|-|The number of results to fetch per page.|
+
+```ts
+const response = await lastFm.user.getTopTags({
+    user: 'imikailoby',
+});
+```
+
+### `user.getTopTracks()`
+
+Get the top artists listened to by a user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|period|`'overall' \| '7day' \| '1month' \| '3month' \| '6month' \| '12month'`|-|The time period over which to retrieve top tracks for.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.user.getTopTracks({
+    user: 'imikailoby',
+});
+```
+
+### `user.getWeeklyAlbumChart()`
+
+Get an album chart for a user profile, for a given date range. If no date range is supplied, it will return the most recent album chart for this user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|from|`string`|-|The date at which the chart should start from, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+|to|`string`|-|The date at which the chart should end on, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+
+```ts
+const response = await lastFm.user.getWeeklyAlbumChart({
+    user: 'imikailoby',
+});
+```
+
+### `user.getWeeklyArtistChart()`
+
+Get an artist chart for a user profile, for a given date range. If no date range is supplied, it will return the most recent artist chart for this user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|from|`string`|-|The date at which the chart should start from, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+|to|`string`|-|The date at which the chart should end on, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+
+```ts
+const response = await lastFm.user.getWeeklyArtistChart({
+    user: 'imikailoby',
+});
+```
+
+### `user.getWeeklyTrackChart()`
+
+Get a track chart for a user profile, for a given date range. If no date range is supplied, it will return the most recent track chart for this user.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|from|`string`|-|The date at which the chart should start from, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+|to|`string`|-|The date at which the chart should end on, in [UNIX timestamp](https://en.wikipedia.org/wiki/Unix_time) format. This must be in the [UTC timezone](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).|
+
+```ts
+const response = await lastFm.user.getWeeklyTrackChart({
+    user: 'imikailoby',
+});
+```
