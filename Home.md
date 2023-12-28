@@ -340,3 +340,76 @@ const response = await lastFm.library.getArtists({
     user: 'imikailoby',
 });
 ```
+
+## tag
+
+### `tag.getInfo()`
+
+Get the metadata for a tag.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|tag|`string`|**required**|The tag name.|
+|lang|`string`|-|The language to return the wiki in, expressed as an [ISO 639 alpha-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes) code.|
+
+```ts
+const response = await lastFm.tag.getInfo({
+    tag: 'rock',
+});
+```
+
+### `tag.getTopAlbums()`
+
+Get the top albums tagged by this tag, ordered by tag count.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|tag|`string`|**required**|The tag name.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.tag.getTopAlbums({
+    tag: 'rock',
+});
+```
+
+### `tag.getTopArtists()`
+
+Get the top artists tagged by this tag, ordered by tag count.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|tag|`string`|**required**|The tag name.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.tag.getTopArtists({
+    tag: 'rock',
+});
+```
+
+### `tag.getTopTags()`
+
+Fetches the top global tags on Last.fm, sorted by popularity (number of times used).
+
+```ts
+const response = await lastFm.tag.getTopTags();
+```
+
+### `tag.getTopTracks()`
+
+Get the top tracks tagged by this tag, ordered by tag count.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|tag|`string`|**required**|The tag name.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.tag.getTopTracks({
+    tag: 'rock',
+});
+```
