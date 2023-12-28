@@ -322,3 +322,21 @@ const response = await lastFm.geo.getTopTracks({
     country: 'Lithuania',
 });
 ```
+
+## library
+
+### `library.getArtists()`
+
+A paginated list of all the artists in a user's library, with play counts and tag counts.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|user|`string`|**required**|The username.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.library.getArtists({
+    user: 'imikailoby',
+});
+```
