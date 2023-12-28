@@ -247,3 +247,44 @@ const response = await lastFm.artist.search({
     artist: 'Guns and Roses',
 });
 ```
+
+## chart
+
+### `chart.getTopArtists()`
+
+Get the top artists chart.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.chart.getTopArtists();
+```
+
+### `chart.getTopTags()`
+
+Get the top tags chart.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.chart.getTopTags();
+```
+
+### `chart.getTopTracks()`
+
+Get the top tracks chart.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.chart.getTopTracks();
+```
