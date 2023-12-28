@@ -111,3 +111,139 @@ const response = await lastFm.album.search({
     album: 'One-X',
 });
 ```
+
+## artist
+
+### `artist.getCorrection()`
+
+Use the Last.fm corrections data to check whether the supplied artist has a correction to a canonical artist.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+
+```ts
+const response = await lastFm.artist.getCorrection({
+    artist: 'Guns and Roses',
+});
+```
+
+### `artist.getInfo()`
+
+Get the metadata for an artist (biography included).
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|username|`string`|-|The username for the context of the request. If supplied, the user's playcount for this artist is included in the response.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+|lang|`string`|-|The language to return the biography in, expressed as an [ISO 639 alpha-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes) code.|
+
+```ts
+const response = await lastFm.artist.getInfo({
+    artist: 'Guns and Roses',
+});
+
+const responseWithUserPlaycount = await lastFm.artist.getInfo<'userplaycount'>({
+    artist: 'Guns and Roses',
+    username: 'imikailoby',
+});
+```
+
+### `artist.getSimilar()`
+
+Get all the artists similar to this artist.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|limit|`string`|-|Limit the number of similar artists returned.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.artist.getSimilar({
+    artist: 'Guns and Roses',
+});
+```
+
+### `artist.getTags()`
+
+Get the tags applied by an individual user to an artist on Last.fm.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|user|`string`|**required**|The username.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.artist.getTags({
+    artist: 'Guns and Roses',
+    user: 'imikailoby',
+});
+```
+
+### `artist.getTopAlbums()`
+
+Get the top albums for an artist on Last.fm, ordered by popularity.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.artist.getTopAlbums({
+    artist: 'Guns and Roses',
+});
+```
+
+### `artist.getTopTags()`
+
+Get the top tags for an artist on Last.fm, ordered by popularity.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.artist.getTopTags({
+    artist: 'Guns and Roses',
+});
+```
+
+### `artist.getTopTracks()`
+
+Get the top tracks by an artist on Last.fm, ordered by popularity.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist names into correct artist names, returning the correct version in the response instead.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.artist.getTopTracks({
+    artist: 'Guns and Roses',
+});
+```
+
+### `artist.search()`
+
+Search for an artist by name. Returns artist matches sorted by relevance.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.artist.search({
+    artist: 'Guns and Roses',
+});
+```
