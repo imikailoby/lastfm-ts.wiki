@@ -7,6 +7,9 @@ This documentation contains the list of the available methods, as well as some i
 
 Before starting, read the [official Last.fm API documentation](https://www.last.fm/api). It may also be useful to check the [official support forum](https://support.last.fm/c/support/api/47) for questions and issues regarding the API.
 
+> [!IMPORTANT]
+> Please check the [FAQ](https://github.com/imikailoby/lastfm-ts/wiki#faq) section as well.
+
 # Getting Started
 
 1. Install the package via the preferred package manager.
@@ -744,3 +747,45 @@ const response = await lastFm.user.getWeeklyTrackChart({
     user: 'imikailoby',
 });
 ```
+
+# FAQ
+
+**Q: Why does the `user.getFriends()` not include the `recenttracks` parameter, despite its presence in the documentation?**
+
+A: Looks like the param has been removed for performance reasons and documentation hasn't been updated yet ([More info](https://support.last.fm/t/friends-recent-listening-is-not-returned-with-user-getfriends-method/5825)).
+
+***
+
+**Q: Why is the `streamable` attribute not included in the interfaces if the API returns it for some objects?**
+
+A: This attribute is deprecated and will be removed at some point ([More info](https://support.last.fm/t/is-the-streamable-attribute-broken-it-always-returns-0/39723)).
+
+***
+
+**Q: Why doesn't the `user` have the `getWeeklyChartList()` method, even though it's documented as a public method?**
+
+A: Looks like the method is dead ([More info](https://support.last.fm/t/user-getweeklychartlist-doesnt-return-the-latest-charts/7333)).
+
+***
+
+**Q: Why does the `geo.getTopTracks()` not include the `location` parameter, despite its presence in the documentation?**
+
+A: Looks like it's no longer supported ([More info](https://support.last.fm/t/geo-gettoptracks-list-for-an-optional-location-metro/7446)).
+
+***
+
+**Q: Why doesn't the `tag` have the `getSimilar()` method, even though it's documented as a public method?**
+
+A: Looks like the method is dead ([More info](https://support.last.fm/t/tag-getsimilar-returns-nothing/7188)).
+
+***
+
+**Q: Why doesn't the `tag` have the `getWeeklyChartList()` method, even though it's documented as a public method?**
+
+A: Looks like the method is dead ([More info](https://support.last.fm/t/how-to-get-a-chart-from-a-tag-getweeklychartlist-result/43594)).
+
+***
+
+**Q: Why do all methods that could potentially allow specifying an `mbid` instead of other required attributes (such as `artist` and `album` in `album.getTopTags()`) lack the `mbid` parameter?**
+
+A: Getting data by `mbid` is broken and has not been fixed yet ([More info](https://support.last.fm/t/track-gettoptags-by-mbid/2703)).
