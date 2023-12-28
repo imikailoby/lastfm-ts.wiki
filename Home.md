@@ -297,7 +297,7 @@ Get the most popular artists on Last.fm by country.
 
 |Params|Type|Required|Info|
 |---|:---:|:---:|---|
-|country|`string`|-|A country name, as defined by the [ISO 3166-1](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) country names standard.|
+|country|`string`|**required**|A country name, as defined by the [ISO 3166-1](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) country names standard.|
 |limit|`string`|-|The number of results to fetch per page.|
 |page|`string`|-|The page number to fetch.|
 
@@ -313,7 +313,7 @@ Get the most popular tracks on Last.fm last week by country.
 
 |Params|Type|Required|Info|
 |---|:---:|:---:|---|
-|country|`string`|-|A country name, as defined by the [ISO 3166-1](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) country names standard.|
+|country|`string`|**required**|A country name, as defined by the [ISO 3166-1](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) country names standard.|
 |limit|`string`|-|The number of results to fetch per page.|
 |page|`string`|-|The page number to fetch.|
 
