@@ -413,3 +413,116 @@ const response = await lastFm.tag.getTopTracks({
     tag: 'rock',
 });
 ```
+
+## track
+
+### `track.getCorrection()`
+
+Use the Last.fm corrections data to check whether the supplied track has a correction to a canonical track.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|track|`string`|**required**|The track name.|
+
+```ts
+const response = await lastFm.track.getCorrection({
+    artist: 'Linkin Park',
+    track: 'Numb',
+});
+```
+
+### `track.getInfo()`
+
+Get the metadata for a track on Last.fm using the artist/track name.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|track|`string`|**required**|The track name.|
+|username|`string`|-|The username for the context of the request. If supplied, the user's playcount for this track and whether they have loved the track is included in the response.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist and track names into correct artist and track names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.track.getInfo({
+    artist: 'Linkin Park',
+    track: 'Numb',
+});
+
+const responseWithUserPlaycount = await lastFm.track.getInfo<'userplaycount'>({
+    artist: 'Linkin Park',
+    track: 'Numb',
+    username: 'imikailoby',
+});
+```
+
+### `track.getSimilar()`
+
+Get the similar tracks for this track on Last.fm, based on listening data.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|track|`string`|**required**|The track name.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist and track names into correct artist and track names, returning the correct version in the response instead.|
+|limit|`string`|-|Maximum number of similar tracks to return.|
+
+```ts
+const response = await lastFm.track.getSimilar({
+    artist: 'Linkin Park',
+    track: 'Numb',
+});
+```
+
+### `track.getTags()`
+
+Get the tags applied by an individual user to a track on Last.fm.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|track|`string`|**required**|The track name.|
+|user|`string`|**required**|The username.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist and track names into correct artist and track names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.track.getTags({
+    artist: 'Linkin Park',
+    track: 'Numb',
+    user: 'imikailoby',
+});
+```
+
+### `track.getTopTags()`
+
+Get the top tags for this track on Last.fm, ordered by tag count.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|artist|`string`|**required**|The artist name.|
+|track|`string`|**required**|The track name.|
+|autocorrect|`'0' \| '1'`|-|Transform misspelled artist and track names into correct artist and track names, returning the correct version in the response instead.|
+
+```ts
+const response = await lastFm.track.getTopTags({
+    artist: 'Linkin Park',
+    track: 'Numb',
+});
+```
+
+### `track.search()`
+
+Search for a track by track name. Returns track matches sorted by relevance.
+
+|Params|Type|Required|Info|
+|---|:---:|:---:|---|
+|track|`string`|**required**|The track name.|
+|artist|`string`|-|Narrow your search by specifying an artist.|
+|limit|`string`|-|The number of results to fetch per page.|
+|page|`string`|-|The page number to fetch.|
+
+```ts
+const response = await lastFm.track.search({
+    track: 'Numb',
+});
+```
