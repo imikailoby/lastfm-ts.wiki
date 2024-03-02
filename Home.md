@@ -19,7 +19,7 @@ Before starting, read the [official Last.fm API documentation](https://www.last.
 Example:
 
 ```ts
-import { LastFm } from '@imikailoby/lastfm-ts’;
+import { LastFm } from '@imikailoby/lastfm-ts';
 
 const lastFm = new LastFm('api_key'); // Insert your API key
 
